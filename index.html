@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Manual — Importador OC Bling | Toda Up</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #1F3864;
+  --navy2: #2E5FA3;
+  --navy3: #EEF2FB;
+  --text: #1A1916;
+  --text2: #5C5B55;
+  --text3: #9E9D96;
+  --bg: #F7F6F2;
+  --surface: #FFFFFF;
+  --border: #E4E2D8;
+  --green: #1A5C3A;
+  --green-bg: #EBF5EF;
+  --amber: #92580A;
+  --amber-bg: #FEF6E4;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* HEADER */
+.header {
+  background: var(--navy);
+  padding: 0 2rem;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  color: white;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-dot {
+  width: 8px; height: 8px;
+  background: #5B9BD5;
+  border-radius: 50%;
+}
+.header-tag {
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* HERO */
+.hero {
+  background: var(--navy);
+  padding: 5rem 2rem 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: rgba(91,155,213,0.08);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(91,155,213,0.05);
+}
+.hero-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #5B9BD5;
+  margin-bottom: 1rem;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 800;
+  color: white;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero p {
+  font-size: 16px;
+  color: rgba(255,255,255,0.65);
+  max-width: 480px;
+  margin: 0 auto 2rem;
+  font-weight: 300;
+}
+.hero-badges {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.hero-badge {
+  font-size: 12px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.7);
+  font-weight: 400;
+}
+
+/* MAIN */
+.main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3rem 2rem 5rem;
+}
+
+/* SECTIONS */
+.section { margin-bottom: 3rem; }
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--navy2);
+  margin-bottom: 0.5rem;
+  font-family: 'Syne', sans-serif;
+}
+.section h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+.section p {
+  color: var(--text2);
+  margin-bottom: 1rem;
+}
+
+/* STEPS */
+.steps { display: flex; flex-direction: column; gap: 0; }
+.step {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 0 1.5rem;
+  position: relative;
+}
+.step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 23px; top: 48px;
+  width: 2px;
+  height: calc(100% - 16px);
+  background: var(--border);
+}
+.step-icon {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+.step-content {
+  padding-bottom: 2rem;
+}
+.step-content h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  padding-top: 12px;
+}
+.step-content p {
+  font-size: 14px;
+  color: var(--text2);
+  margin-bottom: 0;
+}
+.step-content code {
+  font-family: monospace;
+  font-size: 13px;
+  background: var(--navy3);
+  color: var(--navy);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+/* CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 1rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+.card-icon { font-size: 24px; margin-bottom: 10px; display: block; }
+.card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.card p { font-size: 13px; color: var(--text2); margin: 0; }
+
+/* REQ TABLE */
+.req-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 14px; }
+.req-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text3);
+  padding: 8px 12px;
+  border-bottom: 2px solid var(--border);
+  font-family: 'Syne', sans-serif;
+}
+.req-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text2);
+}
+.req-table td:first-child { font-weight: 500; color: var(--text); }
+.req-table tr:last-child td { border-bottom: none; }
+.badge-req {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+.badge-obrig { background: #FEE2E2; color: #991B1B; }
+.badge-opc { background: var(--green-bg); color: var(--green); }
+
+/* NOTICE */
+.notice {
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  font-size: 14px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 1rem 0;
+}
+.notice-warn { background: var(--amber-bg); color: var(--amber); }
+.notice-info { background: var(--navy3); color: var(--navy2); }
+.notice-ok { background: var(--green-bg); color: var(--green); }
+.notice-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+/* DIVIDER */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2.5rem 0;
+}
+
+/* FOOTER */
+.footer {
+  background: var(--navy);
+  padding: 2rem;
+  text-align: center;
+}
+.footer p { font-size: 13px; color: rgba(255,255,255,0.4); }
+.footer strong { color: rgba(255,255,255,0.7); }
+
+@media (max-width: 580px) {
+  .hero { padding: 3rem 1.5rem 2.5rem; }
+  .main { padding: 2rem 1.25rem 3rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">
+    <div class="logo-dot"></div>
+    Importador OC → Bling
+  </div>
+  <div class="header-tag">Manual do usuário</div>
+</div>
+
+<div class="hero">
+  <div class="hero-tag">Toda Up · Documentação</div>
+  <h1>Importador de Ordens de Compra</h1>
+  <p>Importe planilhas Excel e crie pedidos de compra no Bling em segundos, sem digitação manual.</p>
+  <div class="hero-badges">
+    <div class="hero-badge">📊 Excel → Bling</div>
+    <div class="hero-badge">🔐 OAuth 2.0</div>
+    <div class="hero-badge">🔄 Token automático</div>
+    <div class="hero-badge">🖥️ Roda no seu Mac</div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- O QUE É -->
+  <div class="section">
+    <div class="section-label">Visão geral</div>
+    <h2>O que é este aplicativo?</h2>
+    <p>O <strong>Importador OC → Bling</strong> é uma ferramenta desktop para equipes de compras e sourcing que precisam criar pedidos de compra no Bling a partir de planilhas Excel — sem precisar digitar cada item manualmente.</p>
+    <p>O app roda localmente no seu computador, se conecta à sua conta Bling via login seguro, e cria o pedido de compra completo com todos os itens vinculados automaticamente aos produtos cadastrados no Bling.</p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="card-icon">⏱️</span>
+        <h3>Economize tempo</h3>
+        <p>Pedidos com 60+ itens criados em segundos em vez de minutos.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🎯</span>
+        <h3>Sem erros</h3>
+        <p>Elimina erros de digitação de SKUs, quantidades e valores.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔗</span>
+        <h3>Vínculo automático</h3>
+        <p>Itens vinculados aos produtos do Bling pelo código SKU.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- REQUISITOS -->
+  <div class="section">
+    <div class="section-label">Antes de começar</div>
+    <h2>Requisitos</h2>
+
+    <table class="req-table">
+      <thead>
+        <tr>
+          <th>Requisito</th>
+          <th>Detalhe</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>macOS</td>
+          <td>Mac com macOS 10.15 ou superior</td>
+          <td><span class="badge-req badge-obrig">Obrigatório</span></td>
+        </tr>
+        <tr>
+          <td>Python 3</td>
+          <td>Já vem instalado em todos os Macs</td>
+          <td><span class="badge-req badge-obrig">Obrigatório</span></td>
+        </tr>
+        <tr>
+          <td>Google Chrome</td>
+          <td>Navegador para acessar a interface</td>
+          <td><span class="badge-req badge-obrig">Obrigatório</span></td>
+        </tr>
+        <tr>
+          <td>Conta Bling</td>
+          <td>Plano Elite com módulo de Compras ativo</td>
+          <td><span class="badge-req badge-obrig">Obrigatório</span></td>
+        </tr>
+        <tr>
+          <td>Produtos cadastrados</td>
+          <td>SKUs da planilha devem existir no Bling</td>
+          <td><span class="badge-req badge-obrig">Obrigatório</span></td>
+        </tr>
+        <tr>
+          <td>Conexão com internet</td>
+          <td>Para comunicação com a API do Bling</td>
+          <td><span class="badge-req badge-obrig">Obrigatório</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- INSTALAÇÃO -->
+  <div class="section">
+    <div class="section-label">Instalação</div>
+    <h2>Como instalar</h2>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon">1</div>
+        <div class="step-content">
+          <h3>Baixar o aplicativo</h3>
+          <p>Faça o download do arquivo <code>bling-oc-app.zip</code> fornecido pela Toda Up e descompacte em uma pasta de fácil acesso (ex: Desktop ou Documentos).</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-icon">2</div>
+        <div class="step-content">
+          <h3>Autorizar o arquivo no Mac</h3>
+          <p>Na primeira vez, clique com o botão direito em <code>Iniciar.command</code> e selecione <strong>Abrir</strong>. O Mac vai pedir confirmação — clique em <strong>Abrir</strong> novamente. Isso só é necessário uma vez.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-icon">3</div>
+        <div class="step-content">
+          <h3>Iniciar o servidor</h3>
+          <p>Clique duplo em <code>Iniciar.command</code>. Uma janela do Terminal abrirá brevemente e o Chrome abrirá automaticamente em <code>http://localhost:9000</code>.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-icon">4</div>
+        <div class="step-content">
+          <h3>Conectar ao Bling</h3>
+          <p>Na tela do app, clique em <strong>Conectar ao Bling</strong>. Um popup abrirá para login — entre com sua conta Bling e clique em <strong>Autorizar</strong>. O login fica salvo automaticamente para os próximos usos.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice notice-ok">
+      <span class="notice-icon">✅</span>
+      <span>Da segunda vez em diante, basta clicar duplo em <code>Iniciar.command</code> — o login já estará salvo e renovado automaticamente.</span>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- USO -->
+  <div class="section">
+    <div class="section-label">Uso diário</div>
+    <h2>Como importar uma ordem de compra</h2>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon">1</div>
+        <div class="step-content">
+          <h3>Preparar a planilha</h3>
+          <p>A planilha Excel deve ter as seguintes colunas: <code>DESCRICAO</code>, <code>SKU</code>, <code>QUANTIDADE</code> e <code>VALOR UN</code>. Os SKUs devem ser idênticos aos códigos cadastrados no Bling.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-icon">2</div>
+        <div class="step-content">
+          <h3>Fazer upload da planilha</h3>
+          <p>Na seção <strong>Importar planilha</strong>, clique na área pontilhada ou arraste o arquivo <code>.xlsx</code>. O app detecta as colunas automaticamente e mostra o mapeamento para confirmação.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-icon">3</div>
+        <div class="step-content">
+          <h3>Revisar os itens</h3>
+          <p>A tabela exibe todos os itens carregados com SKU, descrição, quantidade, preço unitário e total. É possível editar qualquer campo ou remover itens antes do envio.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-icon">4</div>
+        <div class="step-content">
+          <h3>Enviar para o Bling</h3>
+          <p>Informe o <strong>número do pedido</strong> e opcionalmente a data de entrega e observação. Clique em <strong>Criar pedido de compra no Bling</strong>. O app busca o ID de cada produto e cria o pedido completo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- FORMATO DA PLANILHA -->
+  <div class="section">
+    <div class="section-label">Referência</div>
+    <h2>Formato da planilha</h2>
+    <p>A planilha deve ter exatamente estas colunas na primeira linha (cabeçalho):</p>
+
+    <table class="req-table">
+      <thead>
+        <tr>
+          <th>Coluna</th>
+          <th>Descrição</th>
+          <th>Exemplo</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>DESCRICAO</code></td>
+          <td>Descrição do produto</td>
+          <td>Tamanho:P;Cor:PRETO</td>
+          <td><span class="badge-req badge-obrig">Obrigatório</span></td>
+        </tr>
+        <tr>
+          <td><code>SKU</code></td>
+          <td>Código do produto — deve existir no Bling</td>
+          <td>FIT_SUT_PRE_P_CLASSIC</td>
+          <td><span class="badge-req badge-obrig">Obrigatório</span></td>
+        </tr>
+        <tr>
+          <td><code>QUANTIDADE</code></td>
+          <td>Quantidade de unidades</td>
+          <td>300</td>
+          <td><span class="badge-req badge-obrig">Obrigatório</span></td>
+        </tr>
+        <tr>
+          <td><code>VALOR UN</code></td>
+          <td>Preço unitário em reais</td>
+          <td>27.21</td>
+          <td><span class="badge-req badge-obrig">Obrigatório</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="notice notice-warn">
+      <span class="notice-icon">⚠️</span>
+      <span>Os SKUs da planilha devem ser <strong>idênticos</strong> aos códigos cadastrados no Bling. Se um SKU não for encontrado, o item será ignorado e aparecerá no log de erros.</span>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- FAQ -->
+  <div class="section">
+    <div class="section-label">Dúvidas frequentes</div>
+    <h2>Perguntas frequentes</h2>
+
+    <div style="display:flex; flex-direction:column; gap:1rem; margin-top:0.5rem;">
+
+      <div class="card" style="border-left: 3px solid var(--navy2); border-radius: 0 12px 12px 0;">
+        <h3 style="margin-bottom:6px;">Preciso fazer login toda vez?</h3>
+        <p>Não. O login é salvo automaticamente no seu computador e renovado em segundo plano. Só é necessário fazer login novamente se você deletar a pasta do app ou revogar o acesso manualmente no Bling.</p>
+      </div>
+
+      <div class="card" style="border-left: 3px solid var(--navy2); border-radius: 0 12px 12px 0;">
+        <h3 style="margin-bottom:6px;">O que acontece se um SKU não existir no Bling?</h3>
+        <p>O item é pulado e aparece como erro no log de envio. Os demais itens com SKUs válidos são enviados normalmente.</p>
+      </div>
+
+      <div class="card" style="border-left: 3px solid var(--navy2); border-radius: 0 12px 12px 0;">
+        <h3 style="margin-bottom:6px;">Posso editar os itens antes de enviar?</h3>
+        <p>Sim. Na etapa de revisão você pode editar SKU, descrição, quantidade e preço de qualquer item, ou remover itens indesejados antes de criar o pedido.</p>
+      </div>
+
+      <div class="card" style="border-left: 3px solid var(--navy2); border-radius: 0 12px 12px 0;">
+        <h3 style="margin-bottom:6px;">O app funciona sem internet?</h3>
+        <p>A interface abre sem internet, mas o envio para o Bling exige conexão ativa para se comunicar com a API.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- SUPORTE -->
+  <div class="section">
+    <div class="section-label">Ajuda</div>
+    <h2>Suporte</h2>
+    <p>Em caso de dúvidas ou problemas, entre em contato com a equipe Toda Up:</p>
+    <div class="notice notice-info">
+      <span class="notice-icon">📧</span>
+      <span>E-mail: <strong>gustavo.loebens@brandness.com.br</strong></span>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p><strong>Importador OC → Bling</strong> · Toda Up · Manual do Usuário</p>
+</div>
+
+</body>
+</html>
